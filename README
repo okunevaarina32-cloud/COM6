@@ -1,0 +1,40 @@
+Для запуска проекта необходимы:
+
+- Операционная система Windows 10 или Windows 11.
+- Visual Studio «Разработка классических приложений на C++».
+- Библиотека OpenCV.
+- Компилятор C++ с поддержкой C++17.
+- Файлы server.cpp и client.cpp.
+
+Версия и разрядность OpenCV должны соответствовать используемому компилятору.
+
+1. Скопировать файлы server.cpp и client.cpp в одну папку.
+2. Поместить изображение PNG в удобное место.
+3. Открыть командную строку разработчика x64 Native Tools Command Prompt for Visual Studio.
+
+Для работы программы необходимо открыть два отдельных окна командной строки.
+Ввести в каждое окно для перехода в папку:
+
+cd /d C:\ImageServer
+
+Путь заменить на фактическое расположение папки проекта.
+
+В 1 окно ввести:
+cl /nologo /EHsc /std:c++17 /I"C:\opencv\build\include" server.cpp /link /LIBPATH:"C:\opencv\build\x64\vc16\lib" opencv_world510.lib Ws2_32.lib
+
+После успешной компиляции будет создан файл server.exe.
+
+Во 2 окно ввести:
+cl /nologo /EHsc /std:c++17 /I"C:\opencv\build\include" client.cpp /link /LIBPATH:"C:\opencv\build\x64\vc16\lib" opencv_world510.lib Ws2_32.lib
+
+После успешной компиляции будет создан файл client.exe.
+
+В 1 окно ввести:
+set PATH=C:\opencv\build\x64\vc16\bin;%PATH%
+server.exe
+
+Во 2 окно ввести:
+set PATH=C:\opencv\build\x64\vc16\bin;%PATH%
+client.exe
+
+После успешной обработки изображение будет сохранено в файле result.png.
